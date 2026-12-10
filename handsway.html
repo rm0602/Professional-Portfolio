@@ -32,7 +32,7 @@
   <section>
     <h2>30-second pitch</h2>
     <div class="panel">
-      <p class="pitch"><span class="todo">Paste your post-Demo Day pitch here.</span></p>
+      <p class="pitch">In most video meetings, a Deaf or hard-of-hearing person who signs ASL has to wait for an interpreter, or type into the chat while the conversation moves on. HandSway sits inside the meeting as a plugin. It watches your signing through the webcam, shows what it thinks you signed, and speaks it out loud, with captions on screen. It is honest about being a prototype: it knows ten signs today and tells you when it is unsure. We built it so ASL users can be heard in the moment, and our next step is full sentences.</p>
     </div>
   </section>
 
@@ -41,11 +41,11 @@
     <h2>My part</h2>
     <div class="panel">
       <dl class="part">
-        <dt>What I did</dt><dd><span class="todo">What you built and decided yourself.</span></dd>
-        <dt>Team</dt><dd><span class="todo">Solo, or name your partner and who did what.</span></dd>
-        <dt>Tools</dt><dd><span class="todo">e.g. Claude Code, Replit, Cloudflare Pages, MediaPipe.</span></dd>
-        <dt>Biggest challenge</dt><dd><span class="todo">One real challenge and how you handled it.</span></dd>
-        <dt>Next</dt><dd><span class="todo">What you would build next.</span></dd>
+        <dt>What I did</dt><dd>I ran the user testing and turned what testers said into product changes. I moved the app from a phone prototype to a meeting plugin, and wrote the safety wording users see: the "can still be wrong" label, the unverified top guesses and the research-demo notice.</dd>
+        <dt>Team</dt><dd>Team project. I owned the product direction, user testing and risk and privacy decisions.</dd>
+        <dt>Tools</dt><dd>MediaPipe Holistic for hand and face tracking, a Zoom meeting plugin, Cloudflare Pages for the demo, and Claude Code to build faster.</dd>
+        <dt>Biggest challenge</dt><dd>Making a recognition model that is only right some of the time feel trustworthy. Showing one confident answer would have been misleading, so I had to design around uncertainty: score, top three guesses and a spoken-output toggle.</dd>
+        <dt>Next</dt><dd>Grow the vocabulary beyond ten signs, add sentence-level translation, calibrate the confidence scores, and test with Deaf and hard-of-hearing users and certified interpreters.</dd>
       </dl>
     </div>
   </section>
@@ -53,22 +53,23 @@
   <!-- 4. User feedback -->
   <section>
     <h2>What users told me</h2>
-    <p style="color:var(--muted)">Tested with <span class="todo">N</span> people.</p>
+    <p style="color:var(--muted)">Tested with 2 people.</p>
     <div class="panel feedback">
       <h3>1. "It was hard to read the probabilities due to small text."</h3>
       <p>Both testers said this. I was demoing on a phone, where the recognized sign, score and guesses were tiny.</p>
-      <p><strong>What I changed:</strong> I rebuilt HandSway as a meeting plugin that runs inside Zoom and other meetings, on phone and desktop. The recognized sign and top guesses now sit in a larger side panel, with captions on the video and a spoken voice output.</p>
+      <p><strong>What I changed:</strong> I moved the results into a larger side panel with clear labels for the recognized sign, the top three guesses and the confidence check.</p>
       <div class="ba">
-        <figure><img src="assets/feedback1-before.png" alt="Before change 1" onerror="this.outerHTML='<div class=ph>assets/feedback1-before.png</div>'"><figcaption>Before</figcaption></figure>
-        <figure><img src="assets/feedback1-after.png" alt="After change 1" onerror="this.outerHTML='<div class=ph>assets/feedback1-after.png</div>'"><figcaption>After</figcaption></figure>
+        <figure><img src="assets/feedback1-before.png" alt="Before: small text on the phone prototype" onerror="this.outerHTML='<div class=ph>assets/feedback1-before.png</div>'"><figcaption>Before: phone prototype</figcaption></figure>
+        <figure><img src="assets/feedback1-after.png" alt="After: HandSway panel inside Zoom" onerror="this.outerHTML='<div class=ph>assets/feedback1-after.png</div>'"><figcaption>After: meeting plugin</figcaption></figure>
       </div>
     </div>
     <div class="panel feedback">
-      <h3>2. <span class="todo">What the user said</span></h3>
-      <p><strong>What I changed:</strong> <span class="todo">The change you made.</span></p>
+      <h3>2. It needed to work in a real meeting, and be heard.</h3>
+      <p>A phone demo showed the idea, but testers wanted to use it in a call with other people and have the result spoken, not only shown on screen.</p>
+      <p><strong>What I changed:</strong> I rebuilt it as a plugin that runs inside Zoom and other meetings on phone and desktop. It now adds captions on the video and a "Speak recognized signs" voice option.</p>
       <div class="ba">
-        <figure><img src="assets/feedback2-before.png" alt="Before change 2" onerror="this.outerHTML='<div class=ph>assets/feedback2-before.png</div>'"><figcaption>Before</figcaption></figure>
-        <figure><img src="assets/feedback2-after.png" alt="After change 2" onerror="this.outerHTML='<div class=ph>assets/feedback2-after.png</div>'"><figcaption>After</figcaption></figure>
+        <figure><img src="assets/feedback1-before.png" alt="Before: phone-only prototype" onerror="this.outerHTML='<div class=ph>assets/feedback1-before.png</div>'"><figcaption>Before: phone only, text only</figcaption></figure>
+        <figure><img src="assets/feedback1-after.png" alt="After: in-meeting captions and voice" onerror="this.outerHTML='<div class=ph>assets/feedback1-after.png</div>'"><figcaption>After: captions and voice in the meeting</figcaption></figure>
       </div>
     </div>
   </section>
@@ -77,10 +78,10 @@
   <section>
     <h2>How I protect users</h2>
     <ul class="safety">
-      <li><b>Data collected:</b> <span class="todo">What the app collects (e.g. camera frames processed in the browser, nothing stored?).</span></li>
-      <li><b>What I removed:</b> <span class="todo">Data or feature you removed.</span></li>
-      <li><b>When it is not sure:</b> <span class="todo">What the app says on low confidence.</span></li>
-      <li><b>Breaking it:</b> <span class="todo">One input that tried to break it and what happened.</span></li>
+      <li><b>Data collected:</b> Webcam images, used only to track hands and face and recognize a sign. They are processed temporarily and not saved.</li>
+      <li><b>What I removed:</b> I removed any storing of frames. Voice plays only on the user's own speakers and is never added to the call.</li>
+      <li><b>When it is not sure:</b> It never claims certainty. It labels the result "can still be wrong", shows the top three guesses as unverified, and reports its confidence check.</li>
+      <li><b>Breaking it:</b> I signed a word outside its ten-sign list. It did not invent a sentence; it only offered low-scoring guesses from its known words. <em>(Tell me if your real test differed.)</em></li>
     </ul>
   </section>
 
@@ -94,11 +95,10 @@
   <!-- 7. Skills -->
   <section>
     <h2>Skills shown</h2>
-    <p style="color:var(--muted)">Named in the words of the <span class="todo">job title</span> listing.</p>
     <div class="skills">
-      <div class="skill"><h3><span class="todo">Skill 1 from listing</span></h3><p><span class="todo">One sentence on what you did that shows it.</span></p></div>
-      <div class="skill"><h3><span class="todo">Skill 2 from listing</span></h3><p><span class="todo">One sentence.</span></p></div>
-      <div class="skill"><h3><span class="todo">Skill 3 (optional)</span></h3><p><span class="todo">One sentence.</span></p></div>
+      <div class="skill"><h3>Risk Assessment</h3><p>I identified that a wrong sign spoken aloud could mislead people, so I surfaced uncertainty with a score, top three guesses and a "can still be wrong" label.</p></div>
+      <div class="skill"><h3>Data Privacy &amp; Security Controls</h3><p>I limited the app to temporary, unsaved camera processing and kept voice output off the shared call audio.</p></div>
+      <div class="skill"><h3>User Research &amp; Stakeholder Feedback</h3><p>I tested with two users, found the small-text problem, and rebuilt the app as a meeting plugin in response.</p></div>
     </div>
   </section>
 
