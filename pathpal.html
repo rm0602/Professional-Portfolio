@@ -14,10 +14,9 @@
 
   <!-- 1. Name, screenshot, link, problem + solution -->
   <header class="p-head">
-    <div class="eyebrow">Project</div>
+    <div class="eyebrow">Client Project</div>
     <h1>PathPal</h1>
-    <p class="problem"><strong>The problem:</strong> Over 4,000 children have gone missing in Santa Clara, and a walk home is a stretch of time when parents often don't know where their child is.</p>
-    <p class="problem"><strong>The solution:</strong> PathPal helps parents and children share a walking and transit route with each other. The child checks in at each step, and the parent follows their progress.</p>
+    <p class="problem">A walking-home safety app for children and their parents in Santa Clara.</p>
     <div class="ba" style="max-width:640px;margin-top:28px">
       <figure><img src="assets/pathpal-child.png" alt="PathPal child view: next check-in 'I boarded Route 25' with an SOS button"><figcaption>Child view: one-tap check-ins and an SOS button.</figcaption></figure>
       <figure><img src="assets/pathpal-parent.png" alt="PathPal parent view: a step-by-step progress timeline"><figcaption>Parent view: step-by-step progress to the destination.</figcaption></figure>
@@ -25,13 +24,14 @@
   </header>
 
   <section>
-    <h2>How it works</h2>
     <div class="panel">
       <dl class="part">
-        <dt>Route</dt><dd>A planned walking and transit route is set up in advance, for example Route 25 from Willow &amp; Meridian.</dd>
-        <dt>Check-ins</dt><dd>The child taps each step as it happens, such as "I boarded Route 25". Each tap updates the parent's timeline.</dd>
-        <dt>Built with</dt><dd>Replit, with a mobile-first React and TypeScript front end, a Node.js and Express back end, a PostgreSQL database, and Google transit routing for the Route 25 steps.</dd>
-        <dt>Safety</dt><dd>An SOS button is always on screen. The app shows "planned route only, no live tracking", so it does not follow the child's location.</dd>
+        <dt>Client</dt><dd>Santa Clara County parents and families who need to know their children get home safely.</dd>
+        <dt>Problem</dt><dd>Over 4,000 children have gone missing in Santa Clara, and the walk or bus ride home is a stretch where parents often have no idea where their child is. Live GPS tracking solves that but raises privacy concerns for kids.</dd>
+        <dt>What we built</dt><dd>PathPal, a mobile app where a parent and child share a planned walking and transit route. The child taps a check-in at each step ("Boarded Route 25", "Got off Route 25"), the parent sees the timeline update, and an SOS button is always on screen. Built with Replit.</dd>
+        <dt>Team and my part</dt><dd>A team of 3. I owned requirements and the privacy and risk decisions: what the app should track and what it should leave out, and the check-in flow.</dd>
+        <dt>Result</dt><dd>A working prototype that guides a child through a full 24-minute trip in 6 check-ins, from leaving to reaching the destination, with the parent following every step.</dd>
+        <dt>Skill shown</dt><dd><strong>Risk Assessment.</strong> I weighed child safety against privacy and chose planned-route check-ins with no live tracking, so the app protects kids without following them.</dd>
       </dl>
     </div>
   </section>
